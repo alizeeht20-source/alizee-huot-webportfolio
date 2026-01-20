@@ -1,0 +1,1088 @@
+/* style.css */
+
+/* On récupère la police Poppins depuis Google Fonts */
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@200;300;400;500;600;700;800&display=swap");
+
+/* 
+Variables globales (comme des constantes en maths)
+Déf une fois ici, et on les réutilise partout avec var(--nom)
+*/
+:root{
+  --bg:#000;
+  --text:#fff;
+  --muted:rgba(255,255,255,.70);
+  --blue:#2f5bff;
+  --blue-light:#5b7fff;
+  --surface:rgba(255,255,255,.06);
+  --stroke:rgba(255,255,255,.12);
+  --shadow:0 18px 60px rgba(0,0,0,.55);
+  --header-h:78px;
+  --gutter:clamp(18px, 4vw, 64px);    /* clamp = min 18px, idéal 4% de la largeur, max 64px */
+  --container:1120px;
+}
+
+/* Reset de base pour partir sur une base propre */
+*{ 
+  margin:0; 
+  padding:0; 
+  box-sizing:border-box;    /* inclut padding + border dans la taille totale (plus pratique) */
+}
+
+html{ 
+  font-size:62.5%;            /* astuce : 1rem = 10px au lieu de 16px (facilite les calculs) */
+  scroll-behavior:smooth;     /* scroll fluide quand on clique sur les liens d'ancre */
+}
+
+body{
+  width:100%;
+  min-height:100vh;           /* vh = viewport height (hauteur de l'écran) */
+  overflow-x:hidden;          /* empêche le scroll horizontal */
+  
+  /* Fond noir avec 2 halos bleus aux coins pour faire joli */
+  background:
+    radial-gradient(900px 520px at 12% -10%, rgba(47,91,255,.20), transparent 60%),
+    radial-gradient(720px 460px at 92% 10%, rgba(47,91,255,.12), transparent 55%),
+    var(--bg);
+  
+  color:var(--text);
+  font-family:"Poppins", sans-serif;
+}
+
+img{ 
+  max-width: 100%;            /* empêche l'image de dépasser son conteneur */
+  display:block;              /* supprime l'espace bizarre sous les images */
+}
+
+a{ 
+  color:inherit;              /* hérite la couleur du parent */
+  text-decoration:none;       /* enlève le soulignement par défaut */
+}
+
+/* Chaque section fait au moins la hauteur de l'écran */
+section{
+  min-height:100vh;
+  /* padding = marge interne, calc permet de faire des calculs */
+  padding: calc(var(--header-h) + 3.2rem) var(--gutter) 7.2rem;
+}
+
+/* 
+HEADER (barre du haut qui reste fixée)
+*/
+header{
+  position:fixed;             /* reste collé en haut même quand on scroll */
+  inset:0 0 auto 0;           /* raccourci pour top:0, left:0, right:0, bottom:auto */
+  height:var(--header-h);
+  display:flex;               /* met les enfants en ligne (logo et nav côte à côte) */
+  align-items:center;         /* centre verticalement */
+  justify-content:space-between;  /* logo à gauche, nav à droite */
+  padding-inline:var(--gutter);   /* padding horizontal uniquement */
+  z-index:100;                /* assure que le header reste au-dessus de tout */
+  background:linear-gradient(to bottom, rgba(0,0,0,.85), rgba(0,0,0,.25));
+  backdrop-filter:blur(12px); /* effet de flou sur ce qui est derrière (effet verre) */
+  border-bottom:1px solid rgba(255,255,255,.06);
+  transition: background 300ms ease;  /* animation fluide des changements de fond */
+}
+
+.logo{
+  font-size:3rem;
+  color:var(--blue);
+  font-weight:800;
+  cursor:pointer;             /* change le curseur en petite main au survol */
+  transition:transform 180ms ease;  /* anime les transformations */
+}
+
+/* Au survol, le logo grossit légèrement */
+.logo:hover{ 
+  transform:scale(1.06);      /* scale = agrandir/rétrécir (1.06 = +6%) */
+}
+
+nav{
+  display:flex;
+  align-items:center;
+  gap:clamp(10px, 2vw, 22px); /* gap = espacement entre les enfants */
+}
+
+nav a{
+  font-size:1.6rem;
+  color:var(--text);
+  font-weight:500;
+  padding:10px 10px;
+  border-radius:12px;         /* arrondit les coins */
+  transition:all 180ms ease;  /* anime TOUS les changements de propriétés */
+  border:1px solid transparent;
+  position:relative;          /* nécessaire pour positionner le ::after en absolu */
+}
+
+/* Petit trait bleu qui apparaît sous les liens */
+nav a::after{
+  content:"";                 /* ::after = élément invisible qu'on crée en CSS */
+  position:absolute;          /* se positionne par rapport au parent (nav a) */
+  bottom:6px;
+  left:50%;
+  transform:translateX(-50%) scaleX(0);  /* translateX(-50%) = centre horizontalement, scaleX(0) = invisible */
+  width:60%;
+  height:2px;
+  background:var(--blue);
+  transition:transform 250ms ease;
+}
+
+/* Au survol, fond légèrement visible */
+nav a:hover{
+  background:rgba(255,255,255,.06);
+}
+
+/* Le trait apparaît au survol */
+nav a:hover::after{
+  transform:translateX(-50%) scaleX(1);  /* scaleX(1) = taille normale (visible) */
+}
+
+/* Lien de la page active (où on est) */
+nav a.active{
+  background:rgba(47,91,255,.14);
+  border-color:rgba(47,91,255,.35);
+}
+
+/* 
+ANIMATIONS AU SCROLL
+Géré par JavaScript qui ajoute la classe "in" quand on scroll
+*/
+
+/* État initial : invisible et décalé vers le bas */
+[data-animate]{
+  opacity:0;                  /* invisible */
+  transform:translateY(30px); /* translateY = déplacer verticalement */
+  
+  /* cubic-bezier = courbe d'animation personnalisée (rend le mouvement plus naturel) */
+  transition:
+    opacity 800ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 800ms cubic-bezier(0.16, 1, 0.3, 1);
+  
+  transition-delay: var(--d, 0ms);  /* délai avant l'animation (calculé par JS) */
+}
+
+/* État final : visible et en place (ajouté par JS) */
+[data-animate].in{
+  opacity:1;
+  transform:translateY(0);    /* revient à sa position normale */
+}
+
+/* Animation depuis la gauche */
+[data-animate="fade-left"]{ 
+  transform:translateX(-40px);  /* translateX = déplacer horizontalement */
+}
+[data-animate="fade-left"].in{ 
+  transform:translateX(0); 
+}
+
+/* Animation depuis la droite */
+[data-animate="fade-right"]{ 
+  transform:translateX(40px); 
+}
+[data-animate="fade-right"].in{ 
+  transform:translateX(0); 
+}
+
+/* Animation de zoom */
+[data-animate="scale"]{ 
+  transform:scale(0.9);       /* scale = agrandir/rétrécir (0.9 = 90% de la taille) */
+}
+[data-animate="scale"].in{ 
+  transform:scale(1);         /* taille normale */
+}
+
+/* 
+SECTION HOME
+*/
+.home{
+  display:flex;               /* met image et texte côte à côte */
+  justify-content:center;     /* centre horizontalement */
+  align-items:center;         /* centre verticalement */
+  gap:clamp(26px, 4vw, 80px); /* espace entre image et texte */
+}
+
+/* Wrapper de l'image (gère le crop) */
+.home-img-wrap{
+  width: 320px;
+  aspect-ratio: 1 / 1;        /* force un carré parfait (largeur = hauteur) */
+  border-radius: 24px;
+  overflow: hidden;           /* coupe tout ce qui dépasse (pour crop l'image) */
+}
+
+/* Effet de glow (halo bleu) derrière l'image */
+.home-img-wrap::after{
+  content:"";
+  position:absolute;
+  inset:-18px;                /* déborde de 18px de tous les côtés */
+  border-radius: 32px;
+  background: radial-gradient(circle, rgba(47,91,255,.55), transparent 70%);
+  width: 70%;
+  height: 70%;
+  filter: blur(40px);         /* flou gaussien intense */
+  transform: translate(-5%, 30%);  /* translate = déplacer (X%, Y%) */
+  z-index: -1;                /* z-index = profondeur (négatif = derrière) */
+}
+
+/* Conteneur de l'image */
+.home-img{
+  width: 100%;
+  height: 100%;
+  border-radius: 24px;
+  overflow: hidden;
+}
+
+/* Effet de glow qui pulse (respire) */
+.home-img::before{
+  content:"";
+  position:absolute;
+  inset:-20px;
+  background:radial-gradient(circle, rgba(47,91,255,.3), transparent 70%);
+  filter:blur(40px);
+  z-index:-1;
+  animation:pulse 4s ease-in-out infinite;  /* infinite = boucle infinie */
+}
+
+/* Définition de l'animation pulse */
+@keyframes pulse{
+  0%,100%{ opacity:.5; transform:scale(1); }      /* début et fin */
+  50%{ opacity:.8; transform:scale(1.05); }       /* milieu : plus visible et légèrement plus grand */
+}
+
+/* L'image elle-même */
+.home-img img{
+  width: 100%;
+  height: 100%;
+  object-fit: cover;          /* cover = remplit l'espace en gardant les proportions (crop intelligent) */
+}
+
+/* Titre principal avec effet de dégradé */
+.home-content h1{
+  font-size:clamp(3.4rem, 4vw, 6rem);
+  font-weight:700;
+  line-height:1.15;           /* line-height = hauteur de ligne (1.15 = lignes serrées) */
+  
+  /* Astuce pour mettre un dégradé sur du texte */
+  background:linear-gradient(135deg, #fff, var(--blue-light));
+  -webkit-background-clip:text;         /* le fond ne s'applique qu'au texte */
+  -webkit-text-fill-color:transparent;  /* rend le texte transparent pour voir le dégradé */
+  background-clip:text;
+}
+
+.home-content h3{
+  margin-top:1.2rem;
+  font-size:clamp(1.7rem, 2vw, 2.2rem);
+  font-weight:500;
+  color:var(--muted);
+}
+
+/* Curseur qui clignote après le texte */
+.typing-text::after{
+  content:"|";                /* affiche le caractère | */
+  animation:blink 1s infinite;
+}
+
+/* Animation de clignotement */
+@keyframes blink{
+  0%,50%{ opacity:1; }        /* visible la moitié du temps */
+  51%,100%{ opacity:0; }      /* invisible l'autre moitié */
+}
+
+.home-content p{
+  margin-top:1.8rem;
+  font-size:1.6rem;
+  line-height:1.75;
+  color:var(--muted);
+  max-width:56ch;             /* ch = largeur du caractère 0 (limite à ~56 caractères pour la lisibilité) */
+}
+
+/* Conteneur des icônes sociales */
+.social-icons{
+  margin-top:2.2rem;
+  display:flex;
+  gap:1.2rem;
+}
+
+/* Chaque icône sociale */
+.social-icons a{
+  width:4.4rem;
+  height:4.4rem;
+  display:grid;               /* grid pour centrer facilement */
+  place-items:center;         /* centre horizontalement ET verticalement en une ligne */
+  border-radius:1.4rem;
+  background:var(--surface);
+  border:1px solid var(--stroke);
+  color:var(--text);
+  font-size:1.9rem;
+  box-shadow:0 10px 35px rgba(0,0,0,.40);  /* ombre portée (X Y flou couleur) */
+  transition:all 180ms ease;
+}
+
+/* Au survol des icônes */
+.social-icons a:hover{
+  transform:translateY(-2px); /* monte de 2px */
+  background:rgba(47,91,255,.10);
+  border-color:rgba(47,91,255,.45);
+}
+
+/* Bouton "Get in Touch" */
+.btn{
+  display:inline-flex;        /* flex mais reste inline (s'adapte au contenu) */
+  align-items:center;
+  justify-content:center;
+  margin-top:2.6rem;
+  padding:1.2rem 2.4rem;
+  border-radius:1.6rem;
+  background:rgba(47,91,255,.16);
+  color:var(--text);
+  border:1px solid rgba(47,91,255,.55);
+  font-size:1.5rem;
+  font-weight:600;
+  transition:all 180ms ease;
+  position:relative;
+  overflow:hidden;            /* cache l'effet brillant qui dépasse */
+}
+
+/* Effet de brillance qui traverse le bouton */
+.btn::before{
+  content:"";
+  position:absolute;
+  inset:0;                    /* remplit tout le bouton */
+  background:linear-gradient(135deg, transparent, rgba(255,255,255,.1), transparent);
+  transform:translateX(-100%);  /* commence invisible à gauche */
+  transition:transform 400ms ease;
+}
+
+/* L'effet traverse au survol */
+.btn:hover::before{ 
+  transform:translateX(100%);   /* se déplace vers la droite */
+}
+
+.btn:hover{
+  transform:translateY(-2px);
+  filter:brightness(1.15);      /* brightness = luminosité (1.15 = +15% de lumière) */
+}
+
+/* 
+EN-TÊTES DE SECTIONS
+*/
+.section-head{
+  width:min(var(--container), 100%);  /* min = prend la plus petite valeur (limite à 1120px ou 100%) */
+  margin-inline:auto;         /* margin-inline = margin left + right (centre le bloc) */
+  text-align:center;
+  margin-bottom:5.6rem;
+}
+
+.section-title{
+  font-size:clamp(3.2rem, 4vw, 4.8rem);
+  font-weight:700;
+  letter-spacing:-0.02em;     /* em = taille de la police (négatif = resserrer les lettres) */
+  
+  /* Dégradé sur le titre */
+  background:linear-gradient(135deg, #fff, var(--blue-light));
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  background-clip:text;
+  
+  margin-bottom:1.2rem;
+}
+
+.section-subtitle{
+  font-size:1.7rem;
+  color:var(--muted);
+  max-width:60ch;
+  margin-inline:auto;
+}
+
+/* 
+SECTION EDUCATION
+*/
+.education .edu{
+  width:min(var(--container), 100%);
+  margin-inline:auto;
+  display:grid;               /* grid pour empiler les cartes */
+  gap:24px;                   /* espace entre les cartes */
+  position:relative;          /* pour positionner la ligne verticale */
+  padding-left:40px;          /* espace pour la timeline */
+}
+
+/* Ligne verticale de la timeline */
+.education .edu::before{
+  content:"";
+  position:absolute;
+  left:16px;
+  top:0;
+  bottom:0;
+  width:3px;
+  /* Dégradé qui fait apparaître/disparaître la ligne aux extrémités */
+  background:linear-gradient(to bottom, rgba(47,91,255,0), rgba(47,91,255,.6), rgba(47,91,255,0));
+}
+
+/* Carte d'éducation */
+.edu-card{
+  border-radius:24px;
+  background:linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,.04));
+  border:1px solid var(--stroke);
+  box-shadow:var(--shadow);
+  overflow:hidden;            /* pour que le contenu ne dépasse pas des coins arrondis */
+  transition:all 300ms ease;
+}
+
+/* Au survol, la carte se décale vers la droite */
+.edu-card:hover{
+  border-color:rgba(47,91,255,.4);
+  transform:translateX(8px);
+}
+
+/* Bouton qui ouvre/ferme la carte (géré par JS) */
+.edu-trigger{
+  width:100%;
+  display:grid;
+  grid-template-columns:16px 1fr auto 36px;  /* 4 colonnes : dot | texte | date | icône */
+  align-items:center;
+  gap:16px;
+  padding:22px 22px 20px;
+  background:transparent;
+  color:var(--text);
+  cursor:pointer;
+  text-align:left;
+}
+
+/* Point sur la timeline */
+.edu-dot{
+  width:16px;
+  height:16px;
+  border-radius:50%;          /* 50% = cercle parfait */
+  background:rgba(47,91,255,.3);
+  border:2px solid var(--blue);
+  box-shadow:0 0 0 12px rgba(47,91,255,.12);  /* box-shadow avec 0 0 = halo autour */
+  position:relative;
+  left:-32px;                 /* décale vers la gauche pour l'aligner sur la timeline */
+}
+
+/* Conteneur du titre et sous-titre */
+.edu-main{ 
+  display:grid; 
+  gap:6px; 
+}
+
+.edu-title{
+  font-size:2.1rem;
+  font-weight:700;
+  letter-spacing:-0.01em;
+}
+
+.edu-subtitle2{
+  font-size:1.55rem;
+  color:rgba(255,255,255,.82);
+}
+
+.edu-meta{
+  font-size:1.4rem;
+  color:var(--muted);
+  white-space:nowrap;         /* empêche le texte de passer à la ligne */
+}
+
+/* Icône +/- */
+.edu-icon{
+  width:36px;
+  height:36px;
+  border-radius:12px;
+  display:grid;
+  place-items:center;
+  background:rgba(255,255,255,.06);
+  border:1px solid rgba(255,255,255,.10);
+  transition:all 180ms ease;
+}
+
+/* Au survol de la carte, l'icône change de couleur */
+.edu-card:hover .edu-icon{
+  background:rgba(47,91,255,.12);
+  border-color:rgba(47,91,255,.25);
+}
+
+/* Panneau qui se déplie (accordéon) */
+.edu-panel{
+  max-height:0;               /* fermé par défaut */
+  overflow:hidden;            /* cache le contenu quand c'est fermé */
+  border-top:1px solid rgba(255,255,255,.08);
+  transition:max-height 300ms ease;  /* anime l'ouverture/fermeture */
+}
+
+/* Quand la carte est ouverte (ajouté par JS) */
+.edu-card.open{
+  border-color:rgba(47,91,255,.5);
+}
+
+.edu-text{
+  padding:18px 22px 0;
+  font-size:1.6rem;
+  line-height:1.7;
+  color:var(--muted);
+}
+
+/* Conteneur des tags */
+.chips{
+  padding:16px 22px 22px;
+  display:flex;
+  flex-wrap:wrap;             /* passe à la ligne si pas assez de place */
+  gap:10px;
+}
+
+/* Chaque tag */
+.chip{
+  font-size:1.3rem;
+  padding:8px 14px;
+  border-radius:999px;        /* très arrondi pour faire une pilule */
+  background:rgba(255,255,255,.06);
+  border:1px solid rgba(255,255,255,.12);
+  color:rgba(255,255,255,.84);
+  transition:all 180ms ease;
+}
+
+.chip:hover{
+  background:rgba(47,91,255,.12);
+  border-color:rgba(47,91,255,.3);
+}
+
+/* 
+SECTION CAREER
+*/
+.career-grid{
+  width:min(var(--container), 100%);
+  margin-inline:auto;
+  display:grid;
+  gap:28px;
+}
+
+.career-card{
+  border-radius:24px;
+  background:linear-gradient(135deg, rgba(255,255,255,.09), rgba(255,255,255,.04));
+  border:1px solid var(--stroke);
+  padding:32px;
+  box-shadow:var(--shadow);
+  transition:all 400ms cubic-bezier(0.16, 1, 0.3, 1);
+  position:relative;
+  overflow:hidden;
+}
+
+/* Barre bleue verticale qui apparaît au survol */
+.career-card::before{
+  content:"";
+  position:absolute;
+  top:0;
+  left:0;
+  width:4px;
+  height:100%;
+  background:linear-gradient(to bottom, var(--blue), var(--blue-light));
+  opacity:0;                  /* invisible par défaut */
+  transition:opacity 300ms ease;
+}
+
+/* La barre apparaît */
+.career-card:hover::before{ 
+  opacity:1; 
+}
+
+.career-card:hover{
+  border-color:rgba(47,91,255,.4);
+  transform:translateY(-4px);
+}
+
+/* En-tête de la carte (titre + date) */
+.career-header{
+  display:flex;
+  justify-content:space-between;  /* titre à gauche, date à droite */
+  align-items:flex-start;         /* alignés en haut */
+  gap:20px;
+  margin-bottom:18px;
+}
+
+.career-info h3{
+  font-size:2.2rem;
+  font-weight:700;
+  margin-bottom:6px;
+}
+
+.career-company{
+  font-size:1.6rem;
+  color:var(--blue-light);
+  font-weight:500;
+}
+
+/* Badge de date */
+.career-date{
+  font-size:1.4rem;
+  color:var(--muted);
+  white-space:nowrap;
+  padding:8px 16px;
+  border-radius:999px;
+  background:rgba(255,255,255,.06);
+  border:1px solid rgba(255,255,255,.1);
+}
+
+.career-desc{
+  font-size:1.55rem;
+  line-height:1.7;
+  color:var(--muted);
+  margin-bottom:18px;
+}
+
+/* Liste des accomplissements */
+.career-highlights{
+  display:grid;
+  gap:10px;
+}
+
+/* Chaque accomplissement */
+.highlight-item{
+  display:flex;
+  align-items:flex-start;
+  gap:12px;
+  font-size:1.5rem;
+  line-height:1.6;
+  color:rgba(255,255,255,.85);
+}
+
+.highlight-item i{
+  color:var(--blue);
+  margin-top:4px;             /* petit décalage pour aligner avec le texte */
+  font-size:1.2rem;
+}
+
+/* 
+SECTION SKILLS
+*/
+.skills-container{
+  width:min(var(--container), 100%);
+  margin-inline:auto;
+  display:grid;
+  /* auto-fit = crée autant de colonnes que possible avec min 300px chacune */
+  grid-template-columns:repeat(auto-fit, minmax(300px, 1fr));
+  gap:32px;
+}
+
+.skill-category{
+  border-radius:24px;
+  background:linear-gradient(135deg, rgba(255,255,255,.08), rgba(255,255,255,.04));
+  border:1px solid var(--stroke);
+  padding:32px;
+  box-shadow:var(--shadow);
+  transition:all 300ms ease;
+}
+
+.skill-category:hover{
+  border-color:rgba(47,91,255,.4);
+  transform:translateY(-4px);
+}
+
+/* En-tête de catégorie (icône + titre) */
+.skill-category-header{
+  display:flex;
+  align-items:center;
+  gap:14px;
+  margin-bottom:24px;
+}
+
+/* Conteneur de l'icône */
+.skill-icon{
+  width:48px;
+  height:48px;
+  border-radius:14px;
+  background:rgba(47,91,255,.15);
+  border:1px solid rgba(47,91,255,.3);
+  display:grid;
+  place-items:center;
+  font-size:2.2rem;
+  color:var(--blue-light);
+}
+
+.skill-category h3{
+  font-size:2rem;
+  font-weight:700;
+}
+
+.skill-list{
+  display:grid;
+  gap:14px;
+}
+
+/* Chaque compétence (nom + niveau) */
+.skill-item{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+.skill-name{
+  font-size:1.55rem;
+  color:rgba(255,255,255,.9);
+}
+
+/* Badge du niveau */
+.skill-level{
+  font-size:1.3rem;
+  color:var(--muted);
+  padding:4px 12px;
+  border-radius:999px;
+  background:rgba(255,255,255,.06);
+}
+
+/* 
+SECTION INTERESTS
+*/
+.interests-grid{
+  width:min(var(--container), 100%);
+  margin-inline:auto;
+  display:grid;
+  grid-template-columns:repeat(auto-fit, minmax(240px, 1fr));
+  gap:24px;
+}
+
+.interest-card{
+  border-radius:20px;
+  background:linear-gradient(135deg, rgba(255,255,255,.08), rgba(255,255,255,.04));
+  border:1px solid var(--stroke);
+  padding:28px;
+  text-align:center;
+  box-shadow:var(--shadow);
+  transition:all 300ms ease;
+  position:relative;
+  overflow:hidden;
+}
+
+/* Halo bleu qui apparaît au survol */
+.interest-card::before{
+  content:"";
+  position:absolute;
+  inset:0;                    /* remplit toute la carte */
+  background:radial-gradient(circle at center, rgba(47,91,255,.15), transparent 70%);
+  opacity:0;
+  transition:opacity 300ms ease;
+}
+
+.interest-card:hover::before{ 
+  opacity:1; 
+}
+
+.interest-card:hover{
+  border-color:rgba(47,91,255,.4);
+  transform:translateY(-6px) scale(1.02);  /* monte ET grossit légèrement */
+}
+
+/* Icône ronde */
+.interest-icon{
+  width:70px;
+  height:70px;
+  margin:0 auto 18px;         /* auto = centre horizontalement */
+  border-radius:50%;
+  background:rgba(47,91,255,.15);
+  border:1px solid rgba(47,91,255,.3);
+  display:grid;
+  place-items:center;
+  font-size:3rem;
+  color:var(--blue-light);
+}
+
+.interest-card h3{
+  font-size:1.9rem;
+  font-weight:600;
+  margin-bottom:8px;
+}
+
+.interest-card p{
+  font-size:1.45rem;
+  color:var(--muted);
+  line-height:1.6;
+}
+
+/* SUITE DU FICHIER CSS */
+
+/* 
+═══════════════════════════════════════════════════════════
+SECTION PROJECTS (suite)
+═══════════════════════════════════════════════════════════
+*/
+.project-card{
+  border-radius:24px;
+  background:linear-gradient(135deg, rgba(255,255,255,.08), rgba(255,255,255,.04));
+  border:1px solid var(--stroke);
+  overflow:hidden;
+  box-shadow:var(--shadow);
+  transition:all 400ms cubic-bezier(0.16, 1, 0.3, 1);
+  cursor:pointer;             /* indique que c'est cliquable */
+}
+
+.project-card:hover{
+  border-color:rgba(47,91,255,.4);
+  transform:translateY(-8px);  /* monte de 8px au survol */
+}
+
+/* Zone d'image du projet (avec icône placeholder) */
+.project-image{
+  width:100%;
+  height:200px;
+  background:linear-gradient(135deg, rgba(47,91,255,.2), rgba(91,127,255,.1));
+  display:grid;
+  place-items:center;
+  font-size:5rem;
+  color:rgba(255,255,255,.3);
+  border-bottom:1px solid var(--stroke);
+}
+
+.project-content{ 
+  padding:26px; 
+}
+
+.project-content h3{
+  font-size:2rem;
+  font-weight:700;
+  margin-bottom:12px;
+}
+
+.project-content p{
+  font-size:1.5rem;
+  line-height:1.7;
+  color:var(--muted);
+  margin-bottom:18px;
+}
+
+/* Conteneur des tags du projet */
+.project-tags{
+  display:flex;
+  flex-wrap:wrap;             /* passe à la ligne si besoin */
+  gap:8px;
+}
+
+/* Chaque tag */
+.project-tag{
+  font-size:1.2rem;
+  padding:6px 12px;
+  border-radius:999px;        /* forme de pilule */
+  background:rgba(47,91,255,.12);
+  border:1px solid rgba(47,91,255,.25);
+  color:var(--blue-light);
+}
+
+/* 
+SECTION CONTACT
+*/
+.contact-container{
+  width:min(var(--container), 100%);
+  margin-inline:auto;
+  display:grid;
+  grid-template-columns:1fr 1fr;  /* 2 colonnes égales (infos + formulaire) */
+  gap:48px;
+}
+
+/* Colonne de gauche (infos de contact) */
+.contact-info{
+  display:grid;
+  gap:28px;
+}
+
+/* Chaque carte d'info (email, phone, etc.) */
+.contact-item{
+  display:flex;
+  align-items:center;
+  gap:20px;
+  padding:24px;
+  border-radius:20px;
+  background:linear-gradient(135deg, rgba(255,255,255,.08), rgba(255,255,255,.04));
+  border:1px solid var(--stroke);
+  transition:all 300ms ease;
+}
+
+/* Au survol, se décale vers la droite */
+.contact-item:hover{
+  border-color:rgba(47,91,255,.4);
+  transform:translateX(8px);
+}
+
+/* Conteneur de l'icône */
+.contact-item-icon{
+  width:56px;
+  height:56px;
+  border-radius:14px;
+  background:rgba(47,91,255,.15);
+  border:1px solid rgba(47,91,255,.3);
+  display:grid;
+  place-items:center;
+  font-size:2.4rem;
+  color:var(--blue-light);
+}
+
+.contact-item-content h4{
+  font-size:1.7rem;
+  font-weight:600;
+  margin-bottom:6px;
+}
+
+.contact-item-content p{
+  font-size:1.5rem;
+  color:var(--muted);
+}
+
+/* Colonne de droite (formulaire) */
+.contact-form{
+  border-radius:24px;
+  background:linear-gradient(135deg, rgba(255,255,255,.08), rgba(255,255,255,.04));
+  border:1px solid var(--stroke);
+  padding:38px;
+  box-shadow:var(--shadow);
+}
+
+/* Chaque groupe de champ (label + input) */
+.form-group{ 
+  margin-bottom:22px; 
+}
+
+.form-group label{
+  display:block;              /* force le label à prendre toute la largeur */
+  font-size:1.5rem;
+  font-weight:500;
+  margin-bottom:10px;
+  color:rgba(255,255,255,.9);
+}
+
+/* Inputs et textarea */
+.form-group input,
+.form-group textarea{
+  width:100%;
+  padding:14px 18px;
+  border-radius:14px;
+  background:rgba(255,255,255,.06);
+  border:1px solid rgba(255,255,255,.12);
+  color:var(--text);
+  font-size:1.5rem;
+  font-family:inherit;        /* hérite la police du parent (Poppins) */
+  transition:all 200ms ease;
+}
+
+/* État focus (quand on clique dans le champ) */
+.form-group input:focus,
+.form-group textarea:focus{
+  outline:none;               /* enlève le contour bleu par défaut du navigateur */
+  border-color:rgba(47,91,255,.5);
+  background:rgba(255,255,255,.08);
+}
+
+.form-group textarea{
+  min-height:140px;           /* hauteur minimale */
+  resize:vertical;            /* on peut agrandir seulement verticalement */
+}
+
+/* Bouton d'envoi */
+.submit-btn{
+  width:100%;
+  padding:16px;
+  border-radius:14px;
+  background:linear-gradient(135deg, var(--blue), var(--blue-light));
+  border:none;
+  color:var(--text);
+  font-size:1.6rem;
+  font-weight:600;
+  cursor:pointer;
+  transition:all 200ms ease;
+}
+
+.submit-btn:hover{
+  transform:translateY(-2px);
+  box-shadow:0 12px 40px rgba(47,91,255,.4);  /* grosse ombre bleue au survol */
+}
+
+/* 
+FOOTER (bas de page)
+*/
+footer{
+  padding:48px var(--gutter);
+  border-top:1px solid rgba(255,255,255,.08);
+  text-align:center;
+}
+
+footer p{
+  font-size:1.5rem;
+  color:var(--muted);
+}
+
+/* Icônes sociales du footer */
+.footer-socials{
+  margin-top:20px;
+  display:flex;
+  justify-content:center;     /* centre horizontalement */
+  gap:16px;
+}
+
+.footer-socials a{
+  width:42px;
+  height:42px;
+  border-radius:12px;
+  background:rgba(255,255,255,.06);
+  border:1px solid rgba(255,255,255,.12);
+  display:grid;
+  place-items:center;
+  font-size:1.8rem;
+  transition:all 180ms ease;
+}
+
+.footer-socials a:hover{
+  background:rgba(47,91,255,.15);
+  border-color:rgba(47,91,255,.3);
+  transform:translateY(-2px);
+}
+
+/* 
+RESPONSIVE (adaptation mobile/tablette)
+@media = conditions CSS qui s'appliquent selon la largeur d'écran
+*/
+
+/* Écrans moyens et petits (tablettes et mobiles) */
+@media (max-width: 995px){
+  /* Sur mobile, l'image et le texte se mettent l'un sous l'autre */
+  .home{
+    flex-direction:column;    /* column = vertical au lieu de horizontal */
+    text-align:center;
+  }
+
+  /* Navigation plus compacte */
+  nav{ gap:8px; }
+  nav a{
+    font-size:1.35rem;
+    padding:8px 10px;
+  }
+
+  /* Timeline education plus compacte */
+  .education .edu{ 
+    padding-left:30px; 
+  }
+  .edu-trigger{ 
+    grid-template-columns:16px 1fr;  /* on garde que le dot et le texte */
+  }
+  /* On cache la date et l'icône sur mobile (pas assez de place) */
+  .edu-meta, .edu-icon{ 
+    display:none; 
+  }
+
+  /* Contact passe en 1 colonne sur mobile */
+  .contact-container{ 
+    grid-template-columns:1fr; 
+  }
+
+  /* Career header en colonne sur mobile */
+  .career-header{
+    flex-direction:column;
+    align-items:flex-start;
+  }
+
+  .career-date{ 
+    align-self:flex-start;    /* aligne à gauche */
+  }
+}
+
+/* Très petits écrans (mobiles en portrait) */
+@media (max-width: 600px){
+  /* Les grilles passent en 1 colonne */
+  .skills-container,
+  .interests-grid,
+  .projects-grid{
+    grid-template-columns:1fr;
+  }
+}

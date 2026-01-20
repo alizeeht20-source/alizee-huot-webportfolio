@@ -1,0 +1,702 @@
+<!-- index.html -->
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"/>
+  <link rel="stylesheet" href="style.css" />
+
+  <title>Alizée Huot - Engineering Portfolio</title>
+
+</head>
+
+<!--Corps-->
+<body>
+
+  <!--En tête-->
+  <header>
+    <a href="#" class="logo">Alizée</a>
+    
+    <!--Barre de navigation-->
+    <nav>
+      <a href="#home" class="active">Home</a>
+      <a href="#education">Education</a>
+      <a href="#career">Career</a>
+      <a href="#skills">Skills</a>
+      <a href="#interests">Interests</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
+    </nav>
+
+  <!--Fin de en tête-->
+  </header>
+
+
+
+  <!--Page principale-->
+  <section class="home" id="home">
+
+
+  <div class="home-img-wrap"> <!--class pour gérer le crop de l'image-->
+    <div class="home-img" data-animate="fade-left"> <!--pour gérer l'image sans la modifier-->
+      <img src = "main.PNG" alt="">
+    </div>
+  </div>
+
+    <!--Contenu de la page principale-->
+    <div class="home-content" data-animate="fade-right">
+      <h1>Hi, I'm <span>Alizée</span></h1>
+      <h3 class="typing-text">Engineering Student in Digital Transformation</h3>
+
+      <p>
+        Motivated work-study student specializing in programming and digital innovation. 
+        Currently seeking a 2-3 month international engineering internship between May and August 2026 to 
+        contribute to programming, automation, and digital innovation projects.
+      </p>
+
+      <!--Icônes réseaux-->
+      <div class="social-icons">
+        <a href="https://www.linkedin.com/in/alizee-huot-789abb2b1/" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-linkedin"></i></a>
+        <a href="mailto:huot.alizee@hotmail.com"><i class="fa-solid fa-envelope"></i></a>
+        <a href="https://github.com/alizeeht20-source" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github"></i></a>
+      </div>
+      <!--Renvoi la page contacts-->
+      <a href="#contact" class="btn">Get in Touch</a>
+
+    </div>
+
+
+
+  <!--Fin de la page principale-->
+  </section>
+
+
+
+  <!--Education-->
+  <section class="education section" id="education">
+
+
+    <!--
+    Conteneur de l'en tête de section pour regrouper le titre et sous-titre; 
+    data-animate indique a JS que ce bloc doit être animé lors du scroll;
+    -->
+    <div class="section-head" data-animate>
+      <h2 class="section-title">Education</h2>
+      <p class="section-subtitle">My academic journey in engineering and digital transformation</p>
+    </div>
+
+
+    <!--
+    Data-stagger indique au JS 
+    que les enfants animés doivent apparaitre en décalé
+    -->
+    <div class="edu-content" data-stagger> 
+
+      <!--Gérer le style et la mise en forme de la bulle de Centrale-->
+      <article class="edu-card" data-animate> 
+
+        <!--
+        Bouton déclencheur qui ouvre la carte;
+        aria indique l'état ouvert ou fermé, ici masque aux lecteurs de l'écran 
+        -->
+        <button class="edu-trigger" type="button" aria-expanded="true">
+          
+          <span class="edu-dot" aria-hidden="true"></span>
+          <span class="edu-main">
+
+            <span class="edu-title">Centrale Méditerranée</span>
+            <span class="edu-subtitle2">Bachelor's in Sustainable Engineering & Digital Transformations</span>
+          
+          </span>
+
+          <span class="edu-meta">2023 - Present</span>
+          <!--
+          Encadré du signe '-' ; fa-solid définit le style de l'icône 
+          et fa-plus affiche l'icône et permet de le développe
+          -->
+          <span class="edu-icon" aria-hidden="true"><i class="fa-solid fa-plus"></i></span>
+        
+        </button>
+        
+
+        <!--
+        Animation fluide accordéon d'ouverture / fermeture du bloc Centrale
+        -->
+        <div class="edu-panel" style="max-height: 999px;">
+          <p class="edu-text">
+            Engineering curriculum focused on sustainable and digital innovation, combining technical expertise with environmental consciousness.
+          </p>
+
+          <div class="chips">
+
+            <span class="chip">Digital Transformation</span>
+            <span class="chip">Programming</span>
+            <span class="chip">Sustainability</span>
+            <span class="chip">Applied Projects</span>
+            <span class="chip">Innovation</span>
+
+          </div>
+
+        </div>
+
+      </article>
+      
+      <!-- Carte Lycée Louis Pasquet -->
+      <article class="edu-card" data-animate>
+        <!-- 
+        Bouton déclencheur avec aria-expanded="false" car fermé par défaut 
+        -->
+        <button class="edu-trigger" type="button" aria-expanded="false">
+
+          <span class="edu-dot" aria-hidden="true"></span>
+
+          <span class="edu-main">
+            <span class="edu-title">Lycée Louis Pasquet</span>
+            <span class="edu-subtitle2">High School Diploma</span>
+          </span>
+
+          <span class="edu-meta">2020 - 2023</span>
+          <span class="edu-icon" aria-hidden="true">
+            <i class="fa-solid fa-plus"></i>
+          </span>
+        
+        </button>
+
+        <!-- Panneau fermé par défaut (pas de max-height inline) -->
+        <div class="edu-panel">
+
+          <p class="edu-text">
+            Graduated with honors, specializing in scientific and technical disciplines that laid the foundation for my engineering studies.
+          </p>
+
+          <div class="chips">
+            <span class="chip">Mathematics</span>
+            <span class="chip">Engineering Sciences</span>
+            <span class="chip">Physics</span>
+          </div>
+
+        </div>
+
+      </article>
+
+    </div>
+
+  <!-- Fin de la page Education -->
+  </section>
+
+
+
+  <!-- Page Carrière (Career) -->
+  <section class="career section" id="career">
+
+    <!-- En-tête de section -->
+    <div class="section-head" data-animate>
+      <h2 class="section-title">Professional Experience</h2>
+      <p class="section-subtitle">Hands-on experience in R&D, digital transformation, and industrial engineering</p>
+    </div>
+
+    <!-- Grille des cartes d'expérience professionnelle -->
+    <div class="career-grid" data-stagger>
+
+      <!-- Carte UIMM Sud Pôle Formation -->
+      <div class="career-card" data-animate>
+
+        <!-- En-tête de la carte avec poste et date -->
+        <div class="career-header">
+
+          <div class="career-info">
+            <!-- Titre du poste -->
+            <h3>Digital Transformation & R&D Work-Student</h3>
+            <!-- Nom de l'entreprise en couleur -->
+            <p class="career-company">UIMM Sud Pôle Formation</p>
+          </div>
+
+          <!-- Période d'emploi -->
+          <span class="career-date">Sept 2025 - Aug 2026</span>
+
+        </div>
+
+        <!-- Description courte du poste -->
+        <p class="career-desc">
+          Contributing to R&D project of a digital platform focused on modernizing industrial training for 200+ learners.
+        </p>
+
+        <!-- Liste des réalisations clés -->
+        <div class="career-highlights">
+          <div class="highlight-item">
+            <!-- Icône de validation -->
+            <i class="fa-solid fa-circle-check"></i>
+            <span>Designed and deployed several interactive digital learning modules</span>
+          </div>
+          <div class="highlight-item">
+            <i class="fa-solid fa-circle-check"></i>
+            <span>Integrated digital tools with teaching teams to enhance learner experience</span>
+          </div>
+          <div class="highlight-item">
+            <i class="fa-solid fa-circle-check"></i>
+            <span>Conducted experiments with emerging technologies including AI and AR/VR</span>
+          </div>
+          <div class="highlight-item">
+            <i class="fa-solid fa-circle-check"></i>
+            <span>Built competencies in Agile and educational innovation</span>
+          </div>
+          <div class="highlight-item">
+            <i class="fa-solid fa-circle-check"></i>
+            <span>Demonstrated manufacturing technologies at industry events such as WorldSkills</span>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Carte Provence Hydraulique -->
+      <div class="career-card" data-animate>
+        
+        <div class="career-header">
+          <div class="career-info">
+            <h3>Engineering Intern</h3>
+            <p class="career-company">Provence Hydraulique</p>
+          </div>
+          <span class="career-date">July 2024</span>
+        </div>
+
+        <p class="career-desc">
+          Supported R&D activities and process optimization in hydraulic cylinder production.
+        </p>
+
+        <div class="career-highlights">
+          <div class="highlight-item">
+            <i class="fa-solid fa-circle-check"></i>
+            <span>Analyzed 10+ hydraulic cylinder production workflows</span>
+          </div>
+          <div class="highlight-item">
+            <i class="fa-solid fa-circle-check"></i>
+            <span>Supported R&D activities within the design office</span>
+          </div>
+          <div class="highlight-item">
+            <i class="fa-solid fa-circle-check"></i>
+            <span>Performed hands-on expertise, metrology, disassembly and reassembly of hydraulic cylinders</span>
+          </div>
+          <div class="highlight-item">
+            <i class="fa-solid fa-circle-check"></i>
+            <span>Contributed to diagnostic and reliability workflows</span>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+
+  <!-- Fin de la page Career -->
+  </section>
+
+
+
+  <!-- Page Compétences (Skills) -->
+  <section class="skills section" id="skills">
+
+    <!-- En-tête de section -->
+    <div class="section-head" data-animate>
+      <h2 class="section-title">Skills & Expertise</h2>
+      <p class="section-subtitle">Technical competencies and professional capabilities</p>
+    </div>
+
+    <!-- Conteneur des catégories de compétences -->
+    <div class="skills-container" data-stagger>
+      
+      <!-- Catégorie Programmation -->
+      <div class="skill-category" data-animate="scale">
+        <!-- En-tête de catégorie avec icône -->
+        <div class="skill-category-header">
+          <div class="skill-icon">
+            <i class="fa-solid fa-code"></i>
+          </div>
+          <h3>Programming</h3>
+        </div>
+        <!-- Liste des compétences avec niveau -->
+        <div class="skill-list">
+          <div class="skill-item">
+            <span class="skill-name">Python</span>
+            <span class="skill-level">Advanced</span>
+          </div>
+          <div class="skill-item">
+            <span class="skill-name">Java</span>
+            <span class="skill-level">Intermediate</span>
+          </div>
+          <div class="skill-item">
+            <span class="skill-name">SQL</span>
+            <span class="skill-level">Intermediate</span>
+          </div>
+          <div class="skill-item">
+            <span class="skill-name">HTML/CSS/JS</span>
+            <span class="skill-level">Intermediate</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Catégorie Outils Techniques -->
+      <div class="skill-category" data-animate="scale">
+        <div class="skill-category-header">
+          <div class="skill-icon">
+            <i class="fa-solid fa-laptop-code"></i>
+          </div>
+          <h3>Technical Tools</h3>
+        </div>
+        <div class="skill-list">
+          <div class="skill-item">
+            <span class="skill-name">VSCode</span>
+            <span class="skill-level">Advanced</span>
+          </div>
+          <div class="skill-item">
+            <span class="skill-name">DB Browser</span>
+            <span class="skill-level">Intermediate</span>
+          </div>
+          <div class="skill-item">
+            <span class="skill-name">Office Suite</span>
+            <span class="skill-level">Advanced</span>
+          </div>
+          <div class="skill-item">
+            <span class="skill-name">AI Tools</span>
+            <span class="skill-level">Exploring</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Catégorie Compétences Principales -->
+      <div class="skill-category" data-animate="scale">
+        <div class="skill-category-header">
+          <div class="skill-icon">
+            <i class="fa-solid fa-brain"></i>
+          </div>
+          <h3>Core Competencies</h3>
+        </div>
+        <!-- Liste sans niveau de maîtrise -->
+        <div class="skill-list">
+          <div class="skill-item">
+            <span class="skill-name">Modeling & Simulation</span>
+          </div>
+          <div class="skill-item">
+            <span class="skill-name">Data Analysis</span>
+          </div>
+          <div class="skill-item">
+            <span class="skill-name">UX/UI Fundamentals</span>
+          </div>
+          <div class="skill-item">
+            <span class="skill-name">AR/VR Exploration</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Catégorie Soft Skills -->
+      <div class="skill-category" data-animate="scale">
+        <div class="skill-category-header">
+          <div class="skill-icon">
+            <i class="fa-solid fa-users"></i>
+          </div>
+          <h3>Soft Skills</h3>
+        </div>
+        <div class="skill-list">
+          <div class="skill-item">
+            <span class="skill-name">Team Problem Solving</span>
+          </div>
+          <div class="skill-item">
+            <span class="skill-name">Critical Thinking</span>
+          </div>
+          <div class="skill-item">
+            <span class="skill-name">Adaptability</span>
+          </div>
+          <div class="skill-item">
+            <span class="skill-name">Technical Communication</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Catégorie Langues -->
+      <div class="skill-category" data-animate="scale">
+        <div class="skill-category-header">
+          <div class="skill-icon">
+            <i class="fa-solid fa-language"></i>
+          </div>
+          <h3>Languages</h3>
+        </div>
+        <div class="skill-list">
+          <div class="skill-item">
+            <span class="skill-name">French</span>
+            <span class="skill-level">Native</span>
+          </div>
+          <div class="skill-item">
+            <span class="skill-name">English</span>
+            <span class="skill-level">Professional</span>
+          </div>
+          <div class="skill-item">
+            <span class="skill-name">Spanish</span>
+            <span class="skill-level">Basic</span>
+          </div>
+          <div class="skill-item">
+            <span class="skill-name">Cambodian</span>
+            <span class="skill-level">Basic</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+  <!-- Fin de la page Skills -->
+  </section>
+
+
+
+  <!-- Page Centres d'Intérêt (Interests) -->
+  <section class="interests section" id="interests">
+
+    <!-- En-tête de section -->
+    <div class="section-head" data-animate>
+      <h2 class="section-title">Interests & Hobbies</h2>
+      <p class="section-subtitle">What I'm passionate about beyond engineering</p>
+    </div>
+
+    <!-- Grille des cartes d'intérêts -->
+    <div class="interests-grid" data-stagger>
+      
+      <!-- Carte Filmmaking -->
+      <div class="interest-card" data-animate="scale">
+        <!-- Icône représentant l'intérêt -->
+        <div class="interest-icon">
+          <i class="fa-solid fa-film"></i>
+        </div>
+        <!-- Titre de l'intérêt -->
+        <h3>Filmmaking</h3>
+        <!-- Description courte -->
+        <p>Creating visual stories and exploring cinematography</p>
+      </div>
+
+      <!-- Carte Sports -->
+      <div class="interest-card" data-animate="scale">
+        <div class="interest-icon">
+          <i class="fa-solid fa-person-running"></i>
+        </div>
+        <h3>Sports</h3>
+        <p>Staying active and maintaining a healthy lifestyle</p>
+      </div>
+
+      <!-- Carte Guitare -->
+      <div class="interest-card" data-animate="scale">
+        <div class="interest-icon">
+          <i class="fa-solid fa-guitar"></i>
+        </div>
+        <h3>Guitar</h3>
+        <p>3 years in conservatory, continuing musical journey</p>
+      </div>
+
+      <!-- Carte Voyages -->
+      <div class="interest-card" data-animate="scale">
+        <div class="interest-icon">
+          <i class="fa-solid fa-plane"></i>
+        </div>
+        <h3>Travel</h3>
+        <p>Exploring new cultures and gaining international experience</p>
+      </div>
+
+    </div>
+
+  <!-- Fin de la page Interests -->
+  </section>
+
+
+
+  <!-- Page Projets (Projects) -->
+  <section class="projects section" id="projects">
+
+    <!-- En-tête de section -->
+    <div class="section-head" data-animate>
+      <h2 class="section-title">Featured Projects</h2>
+      <p class="section-subtitle">Showcase of my technical work and innovations</p>
+    </div>
+
+    <!-- Grille des cartes projets -->
+    <div class="projects-grid" data-stagger>
+      
+      <!-- Carte Plateforme d'Apprentissage Digital -->
+      <div class="project-card" data-animate="scale">
+        <!-- Zone d'image avec icône -->
+        <div class="project-image">
+          <i class="fa-solid fa-chalkboard-user"></i>
+        </div>
+        <!-- Contenu de la carte -->
+        <div class="project-content">
+          <!-- Titre du projet -->
+          <h3>Digital Learning Platform</h3>
+          <!-- Description du projet -->
+          <p>R&D platform modernizing industrial training with interactive modules for 200+ learners.</p>
+          <!-- Tags de technologies/compétences -->
+          <div class="project-tags">
+            <span class="project-tag">Project management</span>
+            <span class="project-tag">Course customization</span>
+            <span class="project-tag">Education Tech</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Carte Analyse de Systèmes Hydrauliques -->
+      <div class="project-card" data-animate="scale">
+        <div class="project-image">
+          <i class="fa-solid fa-gears"></i>
+        </div>
+        <div class="project-content">
+          <h3>Hydraulic Systems Analysis</h3>
+          <p>Workflow optimization and diagnostic systems for hydraulic cylinder production processes.</p>
+          <div class="project-tags">
+            <span class="project-tag">Process Analysis</span>
+            <span class="project-tag">R&D</span>
+            <span class="project-tag">Automation</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Carte Projets Robotique -->
+      <div class="project-card" data-animate="scale">
+        <div class="project-image">
+          <i class="fa-solid fa-vr-cardboard"></i>
+        </div>
+        <div class="project-content">
+          <h3>Robot projects</h3>
+          <p>Projects focus on robot programs for a fablab</p>
+          <div class="project-tags">
+            <span class="project-tag">AGV</span>
+            <span class="project-tag">Industry</span>
+            <span class="project-tag">Research</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+  <!-- Fin de la page Projects -->
+  </section>
+
+
+
+  <!-- Page Contact -->
+  <section class="contact section" id="contact">
+
+    <!-- En-tête de section -->
+    <div class="section-head" data-animate>
+      <h2 class="section-title">Get in Touch</h2>
+      <p class="section-subtitle">Let's connect and discuss opportunities</p>
+    </div>
+
+    <!-- Conteneur avec informations de contact et formulaire -->
+    <div class="contact-container" data-stagger>
+      
+      <!-- Colonne gauche : Informations de contact -->
+      <div class="contact-info">
+        
+        <!-- Carte Email -->
+        <div class="contact-item" data-animate="fade-right">
+          <!-- Icône -->
+          <div class="contact-item-icon">
+            <i class="fa-solid fa-envelope"></i>
+          </div>
+          <!-- Contenu avec label et valeur -->
+          <div class="contact-item-content">
+            <h4>Email</h4>
+            <p>huot.alizee@hotmail.com</p>
+          </div>
+        </div>
+
+        <!-- Carte Téléphone -->
+        <div class="contact-item" data-animate="fade-right">
+          <div class="contact-item-icon">
+            <i class="fa-solid fa-phone"></i>
+          </div>
+          <div class="contact-item-content">
+            <h4>Phone</h4>
+            <p>+33 7 85 71 85 44</p>
+          </div>
+        </div>
+
+        <!-- Carte LinkedIn -->
+        <div class="contact-item" data-animate="fade-right">
+          <div class="contact-item-icon">
+            <i class="fa-brands fa-linkedin"></i>
+          </div>
+          <div class="contact-item-content">
+            <h4>LinkedIn</h4>
+            <p>linkedin.com/in/alizee-huot</p>
+          </div>
+        </div>
+
+        <!-- Carte Localisation -->
+        <div class="contact-item" data-animate="fade-right">
+          <div class="contact-item-icon">
+            <i class="fa-solid fa-location-dot"></i>
+          </div>
+          <div class="contact-item-content">
+            <h4>Location</h4>
+            <p>Nice, France</p>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Colonne droite : Formulaire de contact -->
+      <form class="contact-form" data-animate="fade-left">
+        
+        <!-- Champ Nom -->
+        <div class="form-group">
+          <label for="name">Name</label>
+          <input type="text" id="name" placeholder="Your name" />
+        </div>
+
+        <!-- Champ Email -->
+        <div class="form-group">
+          <label for="email">Email</label>
+          <input type="email" id="email" placeholder="your.email@example.com" />
+        </div>
+
+        <!-- Champ Message -->
+        <div class="form-group">
+          <label for="message">Message</label>
+          <textarea id="message" placeholder="Your message..."></textarea>
+        </div>
+
+        <!-- Bouton d'envoi -->
+        <button type="submit" class="submit-btn">Send Message</button>
+
+      </form>
+
+    </div>
+
+  <!-- Fin de la page Contact -->
+  </section>
+
+
+
+  <!-- Bas de page (Footer) -->
+  <footer>
+
+    <!-- Copyright -->
+    <p>&copy; 2026 Alizée Huot. All rights reserved.</p>
+    
+    <!-- Réseaux sociaux du footer -->
+    <div class="footer-socials">
+      <a href="https://www.linkedin.com/in/alizee-huot-789abb2b1/" target="_blank" rel="noopener noreferrer">
+        <i class="fa-brands fa-linkedin"></i>
+      </a>
+      <a href="mailto:huot.alizee@hotmail.com">
+        <i class="fa-solid fa-envelope"></i>
+      </a>
+      <a href="https://github.com/alizeeht20-source" target="_blank" rel="noopener noreferrer">
+        <i class="fa-brands fa-github"></i>
+      </a>
+    </div>
+
+  <!-- Fin du bas de page -->
+  </footer>
+
+  <!-- Fichier JavaScript pour les interactions et animations -->
+  <script src="script.js"></script>
+
+</body>
+</html>
